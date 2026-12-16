@@ -94,7 +94,7 @@ Usage: #example
     * text = "Meetprotocol"
       * extension[+]
         * url = "http://hl7.org/fhir/StructureDefinition/rendering-xhtml"
-        * valueString = "<style>div:has(> div[data-linkid=\"71fc98ad-2dba-4ecd-91d4-a70807dc72ac\"]) { padding: 0; overflow: visible; box-shadow: none; background-color: unset; } }</style>Meetprotocol"
+        * valueString = "<style>div:has(> div[data-linkid=\"71fc98ad-2dba-4ecd-91d4-a70807dc72ac\"]) { padding: 0; overflow: visible; box-shadow: none; background-color: unset; }</style>Meetprotocol"
     * type = #choice
     * required = true
     * answerOption[+].valueString = "Paroxysmaal AF (PAF)"
@@ -173,7 +173,7 @@ Usage: #example
       * text = "Welke pill in the pocket?"
         * extension[+]
           * url = "http://hl7.org/fhir/StructureDefinition/rendering-xhtml"
-          * valueString = "<style>div:has(> div[data-linkid=\"27f19772-d2fe-4d3e-8f93-ab16ad948a23\"]) { padding: 0; overflow: visible; box-shadow: none; background-color: unset; } }</style>Welke pill in the pocket?"
+          * valueString = "<style>div:has(> div[data-linkid=\"27f19772-d2fe-4d3e-8f93-ab16ad948a23\"]) { padding: 0; overflow: visible; box-shadow: none; background-color: unset; }</style>Welke pill in the pocket?"
     
 
   
@@ -356,7 +356,7 @@ Usage: #example
           * extension[=].valueString = "font-weight: bold;"
           * extension[+]
             * url = "http://hl7.org/fhir/StructureDefinition/rendering-xhtml"
-            * valueString = "<style>div:has(> div[data-linkid=\"836b1e03-129c-47e5-aeb8-dd788c1dc311\"]) { padding: 0; overflow: visible; box-shadow: none; background-color: unset; } }</style>"
+            * valueString = "<style>div:has(> div[data-linkid=\"836b1e03-129c-47e5-aeb8-dd788c1dc311\"]) { padding: 0; overflow: visible; box-shadow: none; background-color: unset; }</style>"
       
 //       var TweedePillInPocket = "485351f0-cb37-40ea-aed7-c27778d7f7bc"
       * item[+]
@@ -564,7 +564,7 @@ Usage: #example
       * text = "Heeft de patiënt een flutter of atriale tachycardie?"
         * extension[+]
           * url = "http://hl7.org/fhir/StructureDefinition/rendering-xhtml"
-          * valueString = "<style>div:has(> div[data-linkid=\"1f14f9d4-12e5-4cff-a226-65b4bd9d9ba8\"]) { padding: 0; overflow: visible; box-shadow: none; background-color: unset; } }</style>Heeft de patiënt een flutter of atriale tachycardie?"
+          * valueString = "<style>div:has(> div[data-linkid=\"1f14f9d4-12e5-4cff-a226-65b4bd9d9ba8\"]) { padding: 0; overflow: visible; box-shadow: none; background-color: unset; }</style>Heeft de patiënt een flutter of atriale tachycardie?"
     
 //     var DatumIsNogNietBekend = "Datum ECV is nog niet bekend"
 //     var DatumECVUnkown = "4721a5b7-8343-4bde-9b4b-50da53c29178"
@@ -579,8 +579,25 @@ Usage: #example
       * enableWhen[=].answerBoolean = false
 
     * item[+]
+      * linkId = "e3e9bd97-557d-4dfb-a3e8-972d19b83606"
+      // Only the field is switched off; the question it asks is not.
+      * text = "Datum ECV"
+        * extension[+]
+          * url = "http://hl7.org/fhir/StructureDefinition/rendering-xhtml"
+          * valueString = "<style>[data-test=\"q-item-date-box\"][data-label=\"Datum ECV\"] label { color: rgba(0, 0, 0, 0.87); }</style>Datum ECV"
+      * type = #date
+      * readOnly = true
+      * enableWhen[+].question = "4721a5b7-8343-4bde-9b4b-50da53c29178"
+      * enableWhen[=].operator = #exists
+      * enableWhen[=].answerBoolean = true
+
+    * item[+]
       * linkId = "4721a5b7-8343-4bde-9b4b-50da53c29178"
-      * text = ""
+      // The question is named for the ticket; on screen the date above it already says it.
+      * text = "Datum ECV"
+        * extension[+]
+          * url = "http://hl7.org/fhir/StructureDefinition/rendering-xhtml"
+          * valueString = "<style>[data-test=\"q-item-choice-checkbox-answer-option-box\"][data-label=\"Datum ECV\"] > div > div:first-child { visibility: hidden; }</style>Datum ECV"
       * type = #choice
       * answerOption.valueString = "Datum ECV is nog niet bekend"
       * extension[+]
@@ -622,16 +639,30 @@ Usage: #example
       * enableWhen[=].answerBoolean = false
 
     * item[+]
+      * linkId = "e5435203-3012-4c27-8a3a-7e30ef48e6d1"
+      // Only the field is switched off; the question it asks is not.
+      * text = "Datum Ablatie (PVI)"
+        * extension[+]
+          * url = "http://hl7.org/fhir/StructureDefinition/rendering-xhtml"
+          * valueString = "<style>[data-test=\"q-item-date-box\"][data-label=\"Datum Ablatie (PVI)\"] label { color: rgba(0, 0, 0, 0.87); }</style>Datum Ablatie (PVI)"
+      * type = #date
+      * readOnly = true
+      * enableWhen[+].question = "d88c5d33-a24a-42db-a708-418bbefc0efc"
+      * enableWhen[=].operator = #exists
+      * enableWhen[=].answerBoolean = true
+
+    * item[+]
       * linkId = "d88c5d33-a24a-42db-a708-418bbefc0efc"
       * type = #choice
       * answerOption.valueString = "Datum is nog niet bekend"
       * extension[+]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = $questionnaire-item-control#check-box
-      * text = ""
+      // The question is named for the ticket; on screen the date above it already says it.
+      * text = "Datum Ablatie (PVI)"
         * extension[+]
           * url = "http://hl7.org/fhir/StructureDefinition/rendering-xhtml"
-          * valueString = "<style>div:has(> div[data-linkid=\"d88c5d33-a24a-42db-a708-418bbefc0efc\"]) { padding: 0; overflow: visible; box-shadow: none; background-color: unset; } }</style>"
+          * valueString = "<style>div:has(> div[data-linkid=\"d88c5d33-a24a-42db-a708-418bbefc0efc\"]) { padding: 0; overflow: visible; box-shadow: none; background-color: unset; } [data-test=\"q-item-choice-checkbox-answer-option-box\"][data-label=\"Datum Ablatie (PVI)\"] > div > div:first-child { visibility: hidden; }</style>Datum Ablatie (PVI)"
 
 
   // -------------------------
