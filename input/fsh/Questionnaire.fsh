@@ -11,6 +11,7 @@ Description: "Bundle containing Questionnaire instances"
 * insert BundleEntry(zbj-telemonitoring-postcva-enrollment, #PUT, Questionnaire?identifier=urn:uuid:2184eeee-e528-4534-ab7c-369c119653c1)
 * insert BundleEntry(zbj-telemonitoring-dmg-enrollment, #PUT, Questionnaire?identifier=urn:uuid:c55ca8ee-8b29-4788-9f6a-26155659e9f5)
 * insert BundleEntry(zbj-telemonitoring-atrial-fibrilation-enrollment, #PUT, Questionnaire?identifier=urn:uuid:c55ca8ee-8b29-4788-9f6a-26155659e9f5)
+* insert BundleEntry(zbj-telemonitoring-ibd-enrollment, #PUT, Questionnaire?identifier=urn:uuid:6be5d361-c0d9-4fa6-8807-cd7bbde8a012)
 
 
 Instance: YesNo

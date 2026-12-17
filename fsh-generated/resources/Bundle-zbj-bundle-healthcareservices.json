@@ -148,6 +148,15 @@
                 "display": "Atriumfibrilleren (aandoening)"
               }
             ]
+          },
+          {
+            "coding": [
+              {
+                "code": "24526004",
+                "system": "http://snomed.info/sct",
+                "display": "inflammatoire darmziekte (aandoening)"
+              }
+            ]
           }
         ]
       },

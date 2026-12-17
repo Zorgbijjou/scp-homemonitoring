@@ -1,0 +1,588 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "zbj-telemonitoring-ibd-enrollment",
+  "meta": {
+    "tag": [
+      {
+        "code": "4.0.1",
+        "system": "http://hl7.org/fhir/FHIR-version"
+      }
+    ]
+  },
+  "language": "nl-NL",
+  "title": "Vragenlijst voor aanmelding van patienten met IBD voor thuismonitoring",
+  "url": "https://zorgbijjou.github.io/scp-homemonitoring/Questionnaire-zbj-telemonitoring-ibd-enrollment|0.5",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:6be5d361-c0d9-4fa6-8807-cd7bbde8a012"
+    }
+  ],
+  "status": "active",
+  "publisher": "Zorg bij jou B.V.",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://zorgbijjou.nl"
+        }
+      ]
+    }
+  ],
+  "experimental": false,
+  "date": "2026-12-10",
+  "effectivePeriod": {
+    "start": "2026-12-10"
+  },
+  "useContext": [
+    {
+      "code": {
+        "code": "task",
+        "system": "http://terminology.hl7.org/CodeSystem/usage-context-type"
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "code": "OE",
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "display": "order entry task"
+          }
+        ]
+      }
+    },
+    {
+      "code": {
+        "code": "focus",
+        "system": "http://terminology.hl7.org/CodeSystem/usage-context-type"
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "code": "719858009",
+            "system": "http://snomed.info/sct",
+            "display": "monitoren via telegeneeskunde (regime/therapie)"
+          }
+        ]
+      }
+    },
+    {
+      "code": {
+        "code": "focus",
+        "system": "http://terminology.hl7.org/CodeSystem/usage-context-type"
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "code": "24526004",
+            "system": "http://snomed.info/sct",
+            "display": "inflammatoire darmziekte (aandoening)"
+          }
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "linkId": "2def4508-5a6f-41d8-8de7-f04cbfcb45f5",
+      "text": "Zorgpad",
+      "code": [
+        {
+          "code": "64572001",
+          "system": "http://snomed.info/sct",
+          "display": "aandoening"
+        }
+      ],
+      "type": "choice",
+      "readOnly": true,
+      "answerOption": [
+        {
+          "valueCoding": {
+            "code": "24526004",
+            "system": "http://snomed.info/sct",
+            "display": "IBD"
+          },
+          "initialSelected": true
+        }
+      ]
+    },
+    {
+      "linkId": "3bef495b-f181-45ec-956b-c1553c9af23a",
+      "text": "Meetprotocol",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/rendering-xhtml",
+            "valueString": "<style>div:has(> div > div > div > div > #choice-3bef495b-f181-45ec-956b-c1553c9af23a) { &, & > div { white-space: nowrap; } } div:has(> #choice-3bef495b-f181-45ec-956b-c1553c9af23a) > .MuiAutocomplete-tag { overflow: hidden; text-overflow: ellipsis; }</style>Meetprotocol"
+          }
+        ]
+      },
+      "code": [
+        {
+          "code": "243120004",
+          "system": "http://snomed.info/sct",
+          "display": "Protocolvraag (regime/therapie)"
+        }
+      ],
+      "type": "choice",
+      "required": true,
+      "answerOption": [
+        {
+          "valueString": "1.1 Geen medicatie of Mesalazines - Instelfase"
+        },
+        {
+          "valueString": "1.2 Geen medicatie of Mesalazines - Rustige fase"
+        },
+        {
+          "valueString": "1.3 Geen medicatie of Mesalazines - Onrustige fase"
+        },
+        {
+          "valueString": "2.1 Thiopurines - Opstartfase"
+        },
+        {
+          "valueString": "2.2 Thiopurines - Rustige fase"
+        },
+        {
+          "valueString": "2.3 Thiopurines - Onrustige fase"
+        },
+        {
+          "valueString": "3.1 Biologicals - Opstartfase"
+        },
+        {
+          "valueString": "3.2 Biologicals - Rustige fase"
+        },
+        {
+          "valueString": "3.3 Biologicals - Onrustige fase"
+        },
+        {
+          "valueString": "4.1 Thiopurines & Biologicals - Opstartfase"
+        },
+        {
+          "valueString": "4.2 Thiopurines & Biologicals - Rustige fase"
+        },
+        {
+          "valueString": "4.3 Thiopurines & Biologicals - Onrustige fase"
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/entryFormat",
+          "valueString": "Selecteer protocol"
+        }
+      ]
+    },
+    {
+      "linkId": "866c7454-3151-4d2c-86d0-2f6bfdc09b87",
+      "text": "Datum laatste controle",
+      "code": [
+        {
+          "code": "390840006",
+          "system": "http://snomed.info/sct",
+          "display": "afspraakdatum (waarneembare entiteit)"
+        }
+      ],
+      "type": "date",
+      "required": true,
+      "enableBehavior": "any",
+      "enableWhen": [
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "1.2 Geen medicatie of Mesalazines - Rustige fase"
+        },
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "1.3 Geen medicatie of Mesalazines - Onrustige fase"
+        },
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "2.2 Thiopurines - Rustige fase"
+        },
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "2.3 Thiopurines - Onrustige fase"
+        },
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "3.2 Biologicals - Rustige fase"
+        },
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "3.3 Biologicals - Onrustige fase"
+        },
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "4.2 Thiopurines & Biologicals - Rustige fase"
+        },
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "4.3 Thiopurines & Biologicals - Onrustige fase"
+        }
+      ]
+    },
+    {
+      "linkId": "7f63b520-bc92-4d5f-815e-1d1312416dbf",
+      "text": "Verwachte startdatum Biologicals in overleg met de patiënt",
+      "code": [
+        {
+          "code": "416608005",
+          "system": "http://snomed.info/sct",
+          "display": "toedienen van geneesmiddel (verrichting)"
+        }
+      ],
+      "type": "date",
+      "required": true,
+      "enableWhen": [
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "3.1 Biologicals - Opstartfase"
+        }
+      ]
+    },
+    {
+      "linkId": "ae470321-c5ed-4794-8010-0d487545b206",
+      "text": "Verwachte startdatum Biologicals in overleg met de patiënt",
+      "code": [
+        {
+          "code": "416608005",
+          "system": "http://snomed.info/sct",
+          "display": "toedienen van geneesmiddel (verrichting)"
+        }
+      ],
+      "type": "date",
+      "required": true,
+      "enableBehavior": "all",
+      "enableWhen": [
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "4.1 Thiopurines & Biologicals - Opstartfase"
+        },
+        {
+          "question": "bebefd49-e003-4a13-bdce-a730c57ec078",
+          "operator": "exists",
+          "answerBoolean": false
+        }
+      ]
+    },
+    {
+      "linkId": "1d742c60-2bf7-436c-a21b-b190b4667dd4",
+      "text": "Verwachte startdatum Biologicals in overleg met de patiënt",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/rendering-xhtml",
+            "valueString": "<style>[data-test=\"q-item-date-box\"][data-label=\"Verwachte startdatum Biologicals in overleg met de patiënt\"] label { color: rgba(0, 0, 0, 0.87); }</style>Verwachte startdatum Biologicals in overleg met de patiënt"
+          }
+        ]
+      },
+      "code": [
+        {
+          "code": "416608005",
+          "system": "http://snomed.info/sct",
+          "display": "toedienen van geneesmiddel (verrichting)"
+        }
+      ],
+      "type": "date",
+      "readOnly": true,
+      "enableBehavior": "all",
+      "enableWhen": [
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "4.1 Thiopurines & Biologicals - Opstartfase"
+        },
+        {
+          "question": "bebefd49-e003-4a13-bdce-a730c57ec078",
+          "operator": "exists",
+          "answerBoolean": true
+        }
+      ]
+    },
+    {
+      "linkId": "bebefd49-e003-4a13-bdce-a730c57ec078",
+      "type": "choice",
+      "answerOption": [
+        {
+          "valueString": "Patiënt is al gestart met Biologicals"
+        }
+      ],
+      "enableWhen": [
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "4.1 Thiopurines & Biologicals - Opstartfase"
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "check-box",
+                "system": "http://hl7.org/fhir/questionnaire-item-control"
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Verwachte startdatum Biologicals in overleg met de patiënt",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/rendering-xhtml",
+            "valueString": "<style>[data-test=\"q-item-choice-checkbox-answer-option-box\"][data-label=\"Verwachte startdatum Biologicals in overleg met de patiënt\"] > div > div:first-child { visibility: hidden; }</style>Verwachte startdatum Biologicals in overleg met de patiënt"
+          }
+        ]
+      }
+    },
+    {
+      "linkId": "ac8a1162-8d40-4eb4-be69-0a92165ea6ae",
+      "text": "Verwachte startdatum Thiopurines in overleg met de patiënt",
+      "code": [
+        {
+          "code": "416608005",
+          "system": "http://snomed.info/sct",
+          "display": "toedienen van geneesmiddel (verrichting)"
+        }
+      ],
+      "type": "date",
+      "required": true,
+      "enableWhen": [
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "2.1 Thiopurines - Opstartfase"
+        }
+      ]
+    },
+    {
+      "linkId": "60e687d2-2e28-4ed0-8f19-1118b0ff72b9",
+      "text": "Verwachte startdatum Thiopurines in overleg met de patiënt",
+      "code": [
+        {
+          "code": "416608005",
+          "system": "http://snomed.info/sct",
+          "display": "toedienen van geneesmiddel (verrichting)"
+        }
+      ],
+      "type": "date",
+      "required": true,
+      "enableBehavior": "all",
+      "enableWhen": [
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "4.1 Thiopurines & Biologicals - Opstartfase"
+        },
+        {
+          "question": "13fefdbd-5838-4680-b3d7-96a6051db744",
+          "operator": "exists",
+          "answerBoolean": false
+        }
+      ]
+    },
+    {
+      "linkId": "dbfaf88f-fd30-45a9-a767-dc893609195d",
+      "text": "Verwachte startdatum Thiopurines in overleg met de patiënt",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/rendering-xhtml",
+            "valueString": "<style>[data-test=\"q-item-date-box\"][data-label=\"Verwachte startdatum Thiopurines in overleg met de patiënt\"] label { color: rgba(0, 0, 0, 0.87); }</style>Verwachte startdatum Thiopurines in overleg met de patiënt"
+          }
+        ]
+      },
+      "code": [
+        {
+          "code": "416608005",
+          "system": "http://snomed.info/sct",
+          "display": "toedienen van geneesmiddel (verrichting)"
+        }
+      ],
+      "type": "date",
+      "readOnly": true,
+      "enableBehavior": "all",
+      "enableWhen": [
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "4.1 Thiopurines & Biologicals - Opstartfase"
+        },
+        {
+          "question": "13fefdbd-5838-4680-b3d7-96a6051db744",
+          "operator": "exists",
+          "answerBoolean": true
+        }
+      ]
+    },
+    {
+      "linkId": "13fefdbd-5838-4680-b3d7-96a6051db744",
+      "type": "choice",
+      "answerOption": [
+        {
+          "valueString": "Patiënt is al gestart met Thiopurines"
+        }
+      ],
+      "enableWhen": [
+        {
+          "question": "3bef495b-f181-45ec-956b-c1553c9af23a",
+          "operator": "=",
+          "answerString": "4.1 Thiopurines & Biologicals - Opstartfase"
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "check-box",
+                "system": "http://hl7.org/fhir/questionnaire-item-control"
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Verwachte startdatum Thiopurines in overleg met de patiënt",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/rendering-xhtml",
+            "valueString": "<style>[data-test=\"q-item-choice-checkbox-answer-option-box\"][data-label=\"Verwachte startdatum Thiopurines in overleg met de patiënt\"] > div > div:first-child { visibility: hidden; }</style>Verwachte startdatum Thiopurines in overleg met de patiënt"
+          }
+        ]
+      }
+    },
+    {
+      "linkId": "08220bae-0ed9-4e1e-acfb-cd512841e7b8",
+      "text": "Afwijkende calprotectine-referentiewaarde (optioneel)",
+      "code": [
+        {
+          "code": "611000181102",
+          "system": "http://snomed.info/sct",
+          "display": "massaconcentratie van calprotectine in feces (waarneembare entiteit)"
+        }
+      ],
+      "type": "decimal",
+      "required": false,
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+          "valueCoding": {
+            "code": "ug/g",
+            "system": "http://unitsofmeasure.org",
+            "display": "µg/g"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/entryFormat",
+          "valueString": "Vul waarde in"
+        }
+      ],
+      "item": [
+        {
+          "linkId": "1ad169fb-c576-4247-a883-76af76979a29",
+          "text": "Alleen wanneer er afgeweken moet worden van standaard drempelwaardes (200 µg/g)",
+          "type": "display",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-displayCategory",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "code": "instructions",
+                    "system": "http://hl7.org/fhir/questionnaire-display-category"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "c6d0f21a-8a63-4f3e-9f1c-0b5b4a0d7e62",
+      "text": "Notitie (optioneel)",
+      "code": [
+        {
+          "code": "11221000146107",
+          "system": "http://snomed.info/sct",
+          "display": "notitie (gegevensobject)"
+        }
+      ],
+      "type": "text",
+      "repeats": false,
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/entryFormat",
+          "valueString": "Notitie (optioneel)"
+        }
+      ],
+      "item": [
+        {
+          "linkId": "f0a2c4e6-1d38-4b9a-9c27-6e8d3f5a0b14",
+          "text": "Voorbeelden: patiënt is slechthorend, patiënt wordt geholpen door mantelzorger.",
+          "type": "display",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-displayCategory",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "code": "instructions",
+                    "system": "http://hl7.org/fhir/questionnaire-display-category"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "9b7e1c05-4a2d-4e86-bb3f-2c9a7d41f508",
+      "text": "Begeleiding",
+      "code": [
+        {
+          "code": "761731000000100",
+          "system": "http://snomed.info/sct",
+          "display": "moeite met gebruiken van personal computer"
+        }
+      ],
+      "type": "choice",
+      "repeats": true,
+      "answerOption": [
+        {
+          "valueCoding": {
+            "code": "373066001",
+            "system": "http://snomed.info/sct",
+            "display": "Ja, de patiënt heeft hulp nodig bij het downloaden en de eerste keer inloggen in de apps"
+          }
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "check-box",
+                "system": "http://hl7.org/fhir/questionnaire-item-control"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
